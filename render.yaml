@@ -1,10 +1,10 @@
 services:
     - type: web
-    name: kotib-bot
+    name: kotibbot
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python main.py"
     envVars:
             - key: BOT_TOKEN
         sync: false
