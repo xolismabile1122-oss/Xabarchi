@@ -12,6 +12,7 @@ dp = Dispatcher()
 owners = {}
 last_reply = {}
 
+
 @dp.message(F.text == "/start")
 async def start(m: Message):
     await m.answer(
@@ -20,10 +21,12 @@ async def start(m: Message):
         "Sozlamalar -> Akkaunt -> Chat automation -> shu botni tanla"
     )
 
+
 @dp.business_connection()
 async def on_connection(conn: BusinessConnection):
     owners[conn.id] = conn.user.id
     print("Ulandi:", conn.user.id, "yoqilgan:", conn.is_enabled)
+
 
 @dp.business_message(F.text)
 async def on_business_message(m: Message):
@@ -51,8 +54,10 @@ async def on_business_message(m: Message):
         business_connection_id=m.business_connection_id,
     )
 
+
 async def health(request):
     return web.Response(text="Bot ishlayapti")
+
 
 async def main():
     app = web.Application()
@@ -67,6 +72,7 @@ async def main():
         bot,
         allowed_updates=dp.resolve_used_update_types(),
     )
+
 
 if __name__ == "__main__":
     asyncio.run(main())
