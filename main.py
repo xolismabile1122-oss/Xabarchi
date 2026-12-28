@@ -18,7 +18,7 @@ async def db_init():
     global db
     import asyncpg
     db = await asyncpg.connect(os.getenv("DATABASE_URL"))
-    await db.execute("CREATE TABLE IF NOT EXISTS users(user_id BIGINT PRIMARY KEY, voice TEXT DEFAULT 'madina', reply_text TEXT DEFAULT $1, start_hour INT DEFAULT 0, end_hour INT DEFAULT 24, enabled BOOLEAN DEFAULT TRUE)", DEFAULT_TEXT)
+    await db.execute("CREATE TABLE IF NOT EXISTS users(user_id BIGINT PRIMARY KEY, voice TEXT DEFAULT 'madina', reply_text TEXT, start_hour INT DEFAULT 0, end_hour INT DEFAULT 24, enabled BOOLEAN DEFAULT TRUE)")
     await db.execute("CREATE TABLE IF NOT EXISTS connections(conn_id TEXT PRIMARY KEY, user_id BIGINT)")
     await db.execute("CREATE TABLE IF NOT EXISTS disabled(owner_id BIGINT, chat_id BIGINT, PRIMARY KEY(owner_id, chat_id))")
     print("Baza tayyor")
@@ -26,7 +26,7 @@ async def db_init():
 async def get_user(uid):
     row = await db.fetchrow("SELECT * FROM users WHERE user_id=$1", uid)
     if not row:
-        await db.execute("INSERT INTO users(user_id) VALUES($1)", uid)
+        await db.execute("INSERT INTO users(user_id, reply_text) VALUES($1,$2)", uid, DEFAULT_TEXT)
         row = await db.fetchrow("SELECT * FROM users WHERE user_id=$1", uid)
     return row
 
